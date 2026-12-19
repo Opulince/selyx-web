@@ -6,7 +6,7 @@ const CONFIG = {
   bedrockPort: 19132,
   version: "26.2+",
   season: "Season 1",
-  discord: "https://discord.gg/nEG4y3jYS",
+  discord: "https://discord.gg/Xcuxmee8Gq",
   // Server Settings > Widget > enable "Server Widget", then copy the Server ID here.
   discordServerId: "1487776533203517460",
   // Leave empty until the store is live; the site shows "Store coming soon" instead.
@@ -14,7 +14,6 @@ const CONFIG = {
   staff: [
     { name: "Opulince", role: "Owner & Founder", owner: true },
     { name: "Rubix_cube_xd", role: "Co-Founder" },
-    { name: "covid_xd", role: "Co-Founder" },
   ],
 };
 

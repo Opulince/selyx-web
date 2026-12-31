@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SelyxCraft</title>
-  <meta name="description" content="SelyxCraft is a semi-anarchy Minecraft survival server with teams, PvP Practice and yearly seasons. Java and Bedrock.">
+  <meta name="description" content="SelyxCraft is a semi-anarchy Minecraft survival server with a player-run economy, teams, raiding and hourly bosses. Java 26.3, IP selyx.run.place.">
+  <meta property="og:title" content="SelyxCraft">
+  <meta property="og:description" content="Dig deep. Get rich. Stay alive. Java 26.3 survival, IP selyx.run.place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://opulince.github.io/selyx-web/">
+  <meta property="og:image" content="https://opulince.github.io/selyx-web/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -13,7 +19,7 @@
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-  <a class="skip" href="#modes">Skip to content</a>
+  <a class="skip" href="#survival">Skip to content</a>
 
   <aside class="depth" aria-hidden="true">
     <div class="depth-readout">
@@ -34,13 +40,14 @@
         <a class="brand" href="#top"><img class="brand-logo" src="assets/logo.webp" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand-block'}))">SelyxCraft</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
         <ul id="navMenu">
-          <li class="hide-sm"><a href="#modes">Modes</a></li>
+          <li class="hide-sm"><a href="#survival">Survival</a></li>
           <li class="hide-sm"><a href="#join">Join</a></li>
-          <li class="hide-sm"><a href="#staff">Staff</a></li>
+          <li class="hide-sm"><a href="#money">Money</a></li>
+          <li class="hide-sm"><a href="#bosses">Bosses</a></li>
           <li class="hide-sm"><a href="rules.html">Rules</a></li>
           <li class="hide-sm"><a href="#faq">FAQ</a></li>
           <li class="hide-sm"><a data-store href="#">Store</a></li>
-          <li><a data-discord href="#">Discord</a></li>
+          <li><a data-discord href="https://discord.gg/Xcuxmee8Gq">Discord</a></li>
         </ul>
       </nav>
     </div>
@@ -48,119 +55,182 @@
     <div class="hero wrap" id="top">
       <img class="hero-logo" src="assets/logo.webp" alt="SelyxCraft shield logo" width="1024" height="1024">
       <h1 class="title">Selyx<span>Craft</span></h1>
-      <p class="lede">Team up, build, raid, and dig to bedrock. No land claims, so hide your base well.</p>
+      <p class="lede">Dig deep. Get rich. Stay alive.</p>
+      <p class="sublede">Survival with a player-run economy. Everyone starts at $0, and nobody's land is protected.</p>
 
-      <div class="prelaunch" data-prelaunch>
-        <p class="prelaunch-tag"><span class="dot" aria-hidden="true"></span>Launching soon</p>
-        <a class="btn btn-gold" data-discord href="#">Get the IP on Discord</a>
-      </div>
-
-      <div class="ip-row" data-live hidden>
+      <div class="ip-row">
         <div class="ip" role="group" aria-label="Server address">
-          <code data-ip>IP drops at launch</code>
+          <code data-ip>selyx.run.place</code>
           <button class="btn btn-diamond" data-copy type="button">Copy IP</button>
         </div>
-        <p class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Checking server…</span></p>
+        <p class="status" id="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Checking server…</span></p>
       </div>
-      <p class="meta">Java &amp; Bedrock · <span data-version>26.2+</span> · <span data-season>Season 1</span> · No pay-to-win</p>
+      <p class="meta">Java <span data-version>26.3</span> · <span data-season>Season 1</span> · Cracked accounts welcome · No pay-to-win</p>
     </div>
   </header>
 
   <main>
-    <section class="layer" data-layer="dirt" data-stop="Grass &amp; dirt" data-y-from="64" data-y-to="56" id="modes">
+    <section class="layer" data-layer="dirt" data-stop="Grass &amp; dirt" data-y-from="64" data-y-to="56" id="survival">
       <div class="wrap">
         <p class="eyebrow">Y 64 · Surface</p>
-        <h2>Two modes, more coming</h2>
+        <h2>One world. Zero claims.</h2>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/spawn-hall.webp" width="1280" height="720" alt="The town hall at spawn by night, with glowing lamps in the square" loading="lazy">
+            <figcaption>Spawn town, with shaders on</figcaption>
+          </figure>
+          <figure class="shot shot-tall">
+            <img src="assets/spawn-clock.webp" width="576" height="720" alt="The wooden clock tower at spawn under the stars" loading="lazy">
+          </figure>
+        </div>
         <div class="modes">
           <article class="mode">
-            <canvas class="icon" data-icon="pick" width="10" height="10" aria-hidden="true"></canvas>
-            <h3>Survival</h3>
-            <p>The main world. Team up with friends, build a base, and trade with other players. There are no land claims, so hiding your base is on you.</p>
-            <ul class="facts">
-              <li>1,000,000 × 1,000,000 world</li>
-              <li>Semi-anarchy, no land claims</li>
-              <li>PvP on, spawn is safe</li>
-              <li>World resets yearly each season</li>
-            </ul>
+            <canvas class="icon" data-icon="tnt" width="10" height="10" aria-hidden="true"></canvas>
+            <h3>Raid, or get raided</h3>
+            <p>Stealing, TNT and creepers are all fair game, spawners included. Wrecking a base just to ruin it is not.</p>
+          </article>
+          <article class="mode">
+            <canvas class="icon" data-icon="chest" width="10" height="10" aria-hidden="true"></canvas>
+            <h3>Nobody gets rich alone</h3>
+            <p>Start a crew with <code>/team</code>. You share a bank, a chest and homes, and you can't hit each other by accident.</p>
           </article>
           <article class="mode">
             <canvas class="icon" data-icon="sword" width="10" height="10" aria-hidden="true"></canvas>
-            <h3>PvP Practice</h3>
-            <p>Sharpen your combat. Queue for duels with preset kits and climb the ranked ladder.</p>
-            <ul class="facts">
-              <li>Preset kits: sword, axe, crystal</li>
-              <li>1v1 duels and ranked queue</li>
-              <li>No gear loss, instant requeue</li>
-            </ul>
-          </article>
-          <article class="mode mode-soon">
-            <canvas class="icon" data-icon="chest" width="10" height="10" aria-hidden="true"></canvas>
-            <h3>Coming soon</h3>
-            <p>More modes are in the works. Tell us what you want to play next on Discord.</p>
-            <ul class="facts">
-              <li>Vote on new modes</li>
-              <li>Announced on Discord first</li>
-            </ul>
+            <h3>Watch your back</h3>
+            <p>PvP is on everywhere except spawn. Lead the week in kills and <strong>#1 Killer</strong> sits next to your name.</p>
           </article>
         </div>
+        <ul class="facts facts-row">
+          <li>20,000 × 20,000 overworld</li>
+          <li>Hard difficulty</li>
+          <li>No land claims</li>
+          <li>New world every yearly season</li>
+        </ul>
       </div>
     </section>
 
     <section class="layer" data-layer="stone" data-stop="Stone" data-y-from="56" data-y-to="0" id="join">
       <div class="wrap">
-        <p class="eyebrow">Y 32 · Stone</p>
+        <p class="eyebrow">Y 48 · Stone</p>
         <h2>Join in under a minute</h2>
-        <p class="prelaunch-note" data-prelaunch>We're not live yet. The IP gets posted on Discord at launch, then these steps are all you need.</p>
         <div class="join">
           <div class="edition">
             <h3>Java Edition</h3>
             <ol class="steps">
-              <li><span>Open Minecraft <span data-version>26.2+</span> and choose <strong>Multiplayer</strong>.</span></li>
-              <li><span>Select <strong>Add Server</strong> and paste <code data-ip>IP drops at launch</code></span></li>
-              <li><span>Join, then type <code>/rtp</code> to start somewhere fresh.</span></li>
+              <li><span>Open Minecraft <span data-version>26.3</span>, choose <strong>Multiplayer</strong>, then <strong>Add Server</strong>.</span></li>
+              <li><span>Paste <code data-ip>selyx.run.place</code> and join.</span></li>
+              <li><span>First time here? The server asks you to pick a password. Use a new one, not one from another account.</span></li>
+              <li><span>Click the <strong>Survival</strong> character in town, or type <code>/rtp</code>, to drop into the world.</span></li>
             </ol>
           </div>
-          <div class="edition">
+          <div class="edition edition-soon">
             <h3>Bedrock Edition</h3>
-            <ol class="steps">
-              <li><span>Open <strong>Play</strong>, then the <strong>Servers</strong> tab.</span></li>
-              <li><span>Select <strong>Add Server</strong>. Address <code data-ip>IP drops at launch</code>, port <code data-port>19132</code></span></li>
-              <li><span>Join, then type <code>/rtp</code> to start somewhere fresh.</span></li>
-            </ol>
+            <p>Not open yet. We're still testing Bedrock connections, and we'll post the address on Discord once it works reliably.</p>
+            <a class="btn btn-diamond" data-discord href="https://discord.gg/Xcuxmee8Gq">Get told on Discord</a>
           </div>
         </div>
 
-        <div class="staff" id="staff">
-          <h2>Meet the team</h2>
-          <ul class="staff-list" id="staffList"></ul>
+        <div class="money" id="money">
+          <p class="eyebrow">Y 32 · Stone</p>
+          <h2>You start with $0</h2>
+          <p class="section-lede">Sell to the shop, or get more from other players. These are the commands to know.</p>
+          <dl class="commands">
+            <div><dt>/ah</dt><dd>Auction your good stuff and let players bid.</dd></div>
+            <div><dt>/orders</dt><dd>Pay someone else to grind for you. Broke? Fill orders and get paid.</dd></div>
+            <div><dt>/sellgui</dt><dd>Turn full chests into cash.</dd></div>
+            <div><dt>/shop</dt><dd>Buy blocks, gear, spawners and trophies.</dd></div>
+            <div><dt>/bounty</dt><dd>Put a price on whoever wronged you.</dd></div>
+            <div><dt>/pwarp</dt><dd>Open a warp so customers come to you.</dd></div>
+            <div><dt>/daily</dt><dd>$250 every day, after your first hour of play.</dd></div>
+            <div><dt>/top</dt><dd>See who's richest, and who to rob.</dd></div>
+          </dl>
+        </div>
+
+        <div class="ranks" id="ranks">
+          <div class="ranks-text">
+            <p class="eyebrow">Y 8 · Stone</p>
+            <h2>Ranks come from playtime, not your wallet</h2>
+            <p>The longer you play, the deeper you get. Standing around AFK doesn't count. Type <code>/playtime</code> in game to see your hours.</p>
+          </div>
+          <ol class="shaft">
+            <li style="--rank:#9fb0c8;--gap:0"><span class="rank-name">Member</span><span class="rank-time">Day one</span></li>
+            <li style="--rank:#8fd0e8;--gap:5"><span class="rank-name">Wanderer</span><span class="rank-time">5 hours</span></li>
+            <li style="--rank:#5fc0f0;--gap:10"><span class="rank-name">Adventurer</span><span class="rank-time">15 hours</span></li>
+            <li style="--rank:#6c8cf0;--gap:20"><span class="rank-name">Veteran</span><span class="rank-time">35 hours</span></li>
+            <li style="--rank:#a08cf5;--gap:35"><span class="rank-name">Elite</span><span class="rank-time">70 hours</span></li>
+            <li style="--rank:#f2f6ff;--gap:60"><span class="rank-name">Legend</span><span class="rank-time">130 hours</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="layer" data-layer="deepslate" data-stop="Deepslate" data-y-from="0" data-y-to="-59" id="rules">
-      <div class="wrap rules-grid">
-        <div>
-          <p class="eyebrow">Y -32 · Deepslate</p>
-          <h2>House rules</h2>
-          <p class="rules-lede">The short version. Staff go by the full rules.</p>
-          <ul class="rules">
-            <li><strong>Respect everyone.</strong> No harassment, threats, or discrimination. Swearing is fine, just not at someone.</li>
-            <li><strong>No advertising.</strong> No other server IPs, Discord invites, or promo links.</li>
-            <li><strong>No cheats or exploits.</strong> Performance and visual mods only. Found a bug? Report it.</li>
-            <li><strong>Your account, your responsibility.</strong> No sharing or selling. One alt at most, only for AFK farms and chunk loading.</li>
-            <li><strong>Keep chat 13+.</strong> No spam, NSFW, hate speech, or pointless pings.</li>
-          </ul>
-          <a class="btn btn-diamond rules-link" href="rules.html">Read the full rules</a>
-        </div>
-        <div class="discord">
-          <h3>Tickets, appeals, bug reports, events</h3>
-          <p>Support tickets, ban and mute appeals, bug reports, events, suggestions and the YouTube channel all live on Discord. It's also where the community hangs out.</p>
-          <p class="discord-count" id="discordCount" hidden></p>
-          <div class="cta-row">
-            <a class="btn btn-gold" data-discord href="#">Join the Discord</a>
-            <a class="btn btn-diamond" data-store href="#">Visit the store</a>
+    <section class="layer" data-layer="deepslate" data-stop="Deepslate" data-y-from="0" data-y-to="-59" id="bosses">
+      <div class="wrap">
+        <p class="eyebrow">Y -8 · Deepslate</p>
+        <h2>Something surfaces every hour</h2>
+        <p class="section-lede">If anyone is online, a boss rises somewhere in the wild. More players, bigger boss. Everyone who puts in enough damage gets their own loot. Type <code>/boss go</code> to jump in.</p>
+        <p class="boss-timer"><span class="tag-new">New</span> <span id="bossTimer">Every hour at :00 India time</span></p>
+        <ul class="bosses">
+          <li class="boss" style="--from:#c98b4f;--to:#f0c27a">
+            <canvas class="boss-face" data-icon="rustjaw" width="8" height="8" aria-hidden="true"></canvas>
+            <h3>Rustjaw</h3>
+            <p class="boss-when">1 to 2 players online</p>
+            <p>A husk in iron with an axe. He shows up when the server is quiet.</p>
+          </li>
+          <li class="boss" style="--from:#2f7fd8;--to:#8fd0e8">
+            <canvas class="boss-face" data-icon="brine" width="8" height="8" aria-hidden="true"></canvas>
+            <h3>Captain Brine</h3>
+            <p class="boss-when">3 to 7 players online</p>
+            <p>Drowned, in diamond, and he calls his crew at half health. Can drop named diamond gear.</p>
+          </li>
+          <li class="boss" style="--from:#5b4be0;--to:#8ff0e0">
+            <canvas class="boss-face" data-icon="tidewarden" width="8" height="8" aria-hidden="true"></canvas>
+            <h3>The Tidewarden</h3>
+            <p class="boss-when">8 or more players online</p>
+            <p>Full netherite and two waves of crew. Can drop netherite gear, armor trims and a numbered crown.</p>
+          </li>
+        </ul>
+
+        <div class="rules-grid" id="rules">
+          <div>
+            <p class="eyebrow">Y -32 · Deepslate</p>
+            <h2>House rules</h2>
+            <p class="rules-lede">The short version. Staff go by the full rules.</p>
+            <ul class="rules">
+              <li><strong>Respect everyone.</strong> No harassment, threats, or discrimination. Swearing is fine, just not at someone.</li>
+              <li><strong>Raid for loot, not for spite.</strong> Don't level a base just to ruin it, and don't hound one player until they quit.</li>
+              <li><strong>No cheats or exploits.</strong> Performance and visual mods only. Found a bug? Report it.</li>
+              <li><strong>One alt at most.</strong> Only for AFK farms and chunk loading. No sharing or selling accounts.</li>
+              <li><strong>No advertising.</strong> No other server IPs, Discord invites, or promo links.</li>
+              <li><strong>Keep chat 13+.</strong> No spam, NSFW, hate speech, or pointless pings.</li>
+            </ul>
+            <a class="btn btn-diamond rules-link" href="rules.html">Read the full rules</a>
           </div>
-          <p class="store-note">No pay-to-win. Ranks are cosmetic and quality-of-life only, never a combat or resource advantage.</p>
+          <div class="side">
+            <div class="discord">
+              <h3>Find a team, get help</h3>
+              <p>Look for a crew in #find-team, open a ticket, appeal a ban, report a bug, or catch the next event.</p>
+              <p class="discord-count" id="discordCount" hidden></p>
+              <div class="cta-row">
+                <a class="btn btn-gold" data-discord href="https://discord.gg/Xcuxmee8Gq">Join the Discord</a>
+                <a class="btn btn-diamond" data-store href="#">Visit the store</a>
+              </div>
+              <p class="store-note">No pay-to-win. Anything we sell will be cosmetic or quality-of-life, never a combat or resource advantage.</p>
+            </div>
+            <div class="discord">
+              <h3>Vote, get paid</h3>
+              <p>Each vote gives a point for <code>/voteshop</code>, plus cash once you've played an hour. Every 40 votes sets off a party for the whole server.</p>
+              <div class="cta-row">
+                <a class="btn btn-diamond" href="https://minecraft.buzz/vote/selyxcraft" target="_blank" rel="noopener">Minecraft Buzz</a>
+                <a class="btn btn-diamond" href="https://topg.org/minecraft-servers/server-690971" target="_blank" rel="noopener">TopG</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="staff" id="staff">
+          <h2>Who runs this</h2>
+          <ul class="staff-list" id="staffList"></ul>
         </div>
       </div>
 
@@ -168,17 +238,17 @@
         <p class="eyebrow">Y -48 · Deepslate</p>
         <h2>FAQ</h2>
         <div class="faq-list">
-          <details data-prelaunch>
-            <summary>When does SelyxCraft launch?</summary>
-            <p>Soon. The launch date and server IP get announced on <a data-discord href="#">Discord</a> first, so join there to catch it.</p>
-          </details>
           <details>
             <summary>What version do I need?</summary>
-            <p>Java Edition <span data-version>26.2+</span>. Bedrock Edition is supported too.</p>
+            <p>Java Edition <span data-version>26.3</span> is the version the server runs, so it works best. Players have also joined on 1.21.11 and on newer versions.</p>
+          </details>
+          <details>
+            <summary>Can I play on Bedrock?</summary>
+            <p>Not yet. We're still testing it, and we'll announce it on <a data-discord href="https://discord.gg/Xcuxmee8Gq">Discord</a> when it's ready.</p>
           </details>
           <details>
             <summary>Can I join with a cracked account?</summary>
-            <p>Yes. Cracked (non-premium) accounts are allowed.</p>
+            <p>Yes. Cracked (non-premium) accounts are allowed. That's why everyone sets a password on their first join.</p>
           </details>
           <details>
             <summary>Are there land claims?</summary>
@@ -202,11 +272,11 @@
           </details>
           <details>
             <summary>I got banned or muted. How do I appeal?</summary>
-            <p>Open a ticket on <a data-discord href="#">Discord</a>. Staff review every appeal, and their decision is final.</p>
+            <p>Open a ticket on <a data-discord href="https://discord.gg/Xcuxmee8Gq">Discord</a>. Staff review every appeal, and their decision is final.</p>
           </details>
           <details>
             <summary>I found a bug. What now?</summary>
-            <p>Report it on <a data-discord href="#">Discord</a> instead of using it. Abusing bugs is against <a href="rules.html#r4-6">rule 4.6</a>.</p>
+            <p>Report it on <a data-discord href="https://discord.gg/Xcuxmee8Gq">Discord</a> instead of using it. Abusing bugs is against <a href="rules.html#r4-6">rule 4.6</a>.</p>
           </details>
         </div>
       </div>

@@ -1,10 +1,7 @@
 // Edit these to match your server.
 const CONFIG = {
-  // Flip to true on launch day. Until then the IP stays hidden and people are sent to Discord.
-  launched: false,
-  ip: "play.selyxcraft.net", // not final yet
-  bedrockPort: 19132,
-  version: "26.2+",
+  ip: "selyx.run.place",
+  version: "26.3",
   season: "Season 1",
   discord: "https://discord.gg/Xcuxmee8Gq",
   // Server Settings > Widget > enable "Server Widget", then copy the Server ID here.
@@ -154,20 +151,33 @@ function paintAll() {
 
 // ---------- Item icons ----------
 const ICONS = {
-  pick: {
-    colors: { D: "#8fcaf7", d: "#2d6cf0", H: "#c99a5b" },
+  tnt: {
+    colors: { R: "#d8412f", r: "#a82a1f", W: "#ece6d8", K: "#2a2a2d" },
     px: [
-      "..DDD.....",
-      ".....dD...",
-      ".......D..",
-      "......H.D.",
-      ".....H..D.",
-      "....H....D",
-      "...H.....D",
-      "..H......D",
-      ".H........",
-      "H.........",
+      "RrRRrRRrRR",
+      "RrRRrRRrRR",
+      "RrRRrRRrRR",
+      "WWWWWWWWWW",
+      "KKKWKWWKKK",
+      "WKWWKKWWKW",
+      "WKWWKWWWKW",
+      "RrRRrRRrRR",
+      "RrRRrRRrRR",
+      "RrRRrRRrRR",
     ],
+  },
+  // Boss faces, 8 x 8 like a player head.
+  rustjaw: {
+    colors: { I: "#c9c4ba", i: "#97928a", S: "#b79a63", s: "#927747", E: "#241a10", J: "#8a4b24" },
+    px: ["IIIIIIII", "IiiiiiiI", "IiSSSSiI", "ISSssSSI", "IEESSEEI", "ISSssSSI", "iSJJJJSi", "iJsJJsJi"],
+  },
+  brine: {
+    colors: { D: "#5fd6d0", d: "#34a39f", S: "#4f8f7c", s: "#3a6f61", E: "#bff7ff", K: "#17332f" },
+    px: ["DDDDDDDD", "DddddddD", "DdSSSSdD", "DSSssSSD", "DEESSEED", "DSSssSSD", "dSKKKKSd", "dsSssSsd"],
+  },
+  tidewarden: {
+    colors: { N: "#4b434b", n: "#332d35", B: "#25262c", b: "#17181c", E: "#8ff0e0", T: "#5b4be0" },
+    px: ["NNTNNTNN", "NnnTTnnN", "NnBBBBnN", "NBBbbBBN", "NEEBBEEN", "NBBbbBBN", "nBbBbBbn", "nbBbBbBn"],
   },
   sword: {
     colors: { B: "#dce8ea", b: "#9fb3b8", G: "#f2c14e", H: "#c99a5b" },
@@ -214,10 +224,7 @@ document.querySelectorAll("canvas[data-icon]").forEach((c) => {
 });
 
 // ---------- Config into the page ----------
-document.querySelectorAll("[data-prelaunch]").forEach((el) => (el.hidden = CONFIG.launched));
-document.querySelectorAll("[data-live]").forEach((el) => (el.hidden = !CONFIG.launched));
-document.querySelectorAll("[data-ip]").forEach((el) => (el.textContent = CONFIG.launched ? CONFIG.ip : "IP drops at launch"));
-document.querySelectorAll("[data-port]").forEach((el) => (el.textContent = CONFIG.bedrockPort));
+document.querySelectorAll("[data-ip]").forEach((el) => (el.textContent = CONFIG.ip));
 document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = CONFIG.version));
 document.querySelectorAll("[data-season]").forEach((el) => (el.textContent = CONFIG.season));
 document.querySelectorAll("[data-discord]").forEach((el) => {
@@ -299,6 +306,18 @@ if (CONFIG.discordServerId && countEl) {
     .catch(() => {}); // widget disabled or unreachable: keep the box as-is
 }
 
+// ---------- Next boss: on the full hour in India, which is half past in UTC ----------
+const bossTimer = document.getElementById("bossTimer");
+if (bossTimer) {
+  const HOUR = 3600000;
+  const tick = () => {
+    const min = Math.ceil((HOUR - ((Date.now() + HOUR / 2) % HOUR)) / 60000);
+    bossTimer.textContent = `Next one due in ${min} ${min === 1 ? "minute" : "minutes"}`;
+  };
+  tick();
+  setInterval(tick, 5000);
+}
+
 // ---------- Copy IP ----------
 const copyBtn = document.querySelector("[data-copy]");
 copyBtn?.addEventListener("click", async () => {
@@ -314,12 +333,13 @@ copyBtn?.addEventListener("click", async () => {
 // ---------- Live server status ----------
 const statusEl = document.getElementById("status");
 const statusText = document.getElementById("statusText");
-if (statusEl && CONFIG.launched) fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(CONFIG.ip)}`)
+if (statusEl) fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(CONFIG.ip)}`)
   .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
   .then((data) => {
     if (data.online) {
       statusEl.dataset.state = "online";
-      statusText.textContent = `${data.players.online} / ${data.players.max} players online`;
+      const n = data.players?.online ?? 0;
+      statusText.textContent = n ? `Online now, ${n} playing` : "Server is online";
     } else {
       statusEl.dataset.state = "offline";
       statusText.textContent = "Server offline";
